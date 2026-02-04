@@ -1,0 +1,93 @@
+{
+  "id": "kiconnect-tracker",
+  "name": "KiConnect GitLab Tracker",
+  "description": "GitLab project tracker for KiConnect with AI-powered analysis using KiConnect API. Tracks issues, MRs, and pipelines with automated daily reports.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "gitlab": {
+        "type": "object",
+        "description": "GitLab connection configuration",
+        "properties": {
+          "apiUrl": {
+            "type": "string",
+            "description": "GitLab API base URL (default from GITLAB_API_URL env var)"
+          },
+          "accessToken": {
+            "type": "string",
+            "description": "GitLab Personal Access Token with read_api scope (default from GITLAB_ACCESS_TOKEN env var)"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "GitLab project ID or path (default from GITLAB_PROJECT_ID env var)"
+          }
+        }
+      },
+      "kiconnect": {
+        "type": "object",
+        "description": "KiConnect AI API configuration",
+        "properties": {
+          "apiUrl": {
+            "type": "string",
+            "description": "KiConnect API base URL (default from KICONNECT_API_URL env var)"
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "KiConnect API key (default from KICONNECT_API_KEY env var)"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model to use for analysis (default: gpt-4.1)"
+          }
+        }
+      },
+      "schedule": {
+        "type": "object",
+        "description": "Schedule configuration",
+        "properties": {
+          "workStartHour": {
+            "type": "number",
+            "description": "Work start hour (24h format, default: 8)"
+          },
+          "workEndHour": {
+            "type": "number",
+            "description": "Work end hour (24h format, default: 18)"
+          },
+          "reportHour": {
+            "type": "number",
+            "description": "Daily report generation hour (24h format, default: 7)"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "Timezone for scheduling (default: Europe/Berlin)"
+          }
+        }
+      },
+      "storage": {
+        "type": "object",
+        "description": "Storage configuration",
+        "properties": {
+          "baseDir": {
+            "type": "string",
+            "description": "Base directory for reports and cache (default: ~/.openclaw/workspace/kiconnect-tracker)"
+          }
+        }
+      },
+      "analysis": {
+        "type": "object",
+        "description": "Analysis configuration",
+        "properties": {
+          "forgottenIssueDays": {
+            "type": "number",
+            "description": "Days without activity to consider an issue forgotten (default: 30)"
+          },
+          "includeClosedIssues": {
+            "type": "boolean",
+            "description": "Include closed issues in analysis (default: true)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@openclaw/kiconnect-tracker",
+  "version": "2026.1.30",
+  "description": "OpenClaw GitLab project tracker plugin for KiConnect using KiConnect AI API",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "devDependencies": {
+    "openclaw": "2026.1.30"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
